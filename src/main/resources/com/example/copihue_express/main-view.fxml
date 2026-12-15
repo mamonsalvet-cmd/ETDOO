@@ -11,7 +11,6 @@
         <Insets top="18" right="20" bottom="18" left="20"/>
     </padding>
 
-    <!-- ENCABEZADO -->
     <HBox alignment="CENTER_LEFT" spacing="12">
         <VBox HBox.hgrow="ALWAYS">
             <Label text="ENCOMIENDAS COPIHUE EXPRESS" styleClass="titulo-principal"/>
@@ -20,7 +19,6 @@
         <Button text="Nuevo Envío" onAction="#handleNuevo" styleClass="btn-primario"/>
     </HBox>
 
-    <!-- RI4: INDICADORES PERMANENTES -->
     <HBox spacing="12">
         <VBox styleClass="tarjeta-indicador" HBox.hgrow="ALWAYS">
             <Label text="ENVÍOS REGISTRADOS" styleClass="indicador-titulo"/>
@@ -36,7 +34,6 @@
         </VBox>
     </HBox>
 
-    <!-- RF3 + RI3: BÚSQUEDA Y FILTRO POR TIPO -->
     <HBox spacing="10" alignment="CENTER_LEFT" styleClass="barra-filtros">
         <Label text="Buscar:" styleClass="etiqueta-campo"/>
         <TextField fx:id="txtBuscar" promptText="Código, RUT o nombre del remitente..." HBox.hgrow="ALWAYS"/>
@@ -45,7 +42,6 @@
         <Button text="Limpiar" onAction="#handleLimpiarFiltros" styleClass="btn-secundario"/>
     </HBox>
 
-    <!-- RF2: TABLA DE ENVÍOS -->
     <TableView fx:id="tableviewEnvios" VBox.vgrow="ALWAYS">
         <columns>
             <TableColumn fx:id="columnCodigo" text="CÓDIGO" prefWidth="115"/>
@@ -57,7 +53,6 @@
         </columns>
     </TableView>
 
-    <!-- BOTONES DE ACCIÓN Y LEYENDA DE ESTADOS (RI2) -->
     <HBox spacing="10" alignment="CENTER_LEFT">
         <Label text="Estados:" styleClass="etiqueta-campo"/>
         <Label text="Admitido" styleClass="leyenda-admitido"/>

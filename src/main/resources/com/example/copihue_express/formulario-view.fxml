@@ -14,7 +14,6 @@
     <Label fx:id="lblTitulo" text="Registrar Nuevo Envío" styleClass="titulo-principal"/>
     <Separator/>
 
-    <!-- REMITENTE (RF1) -->
     <VBox spacing="8" styleClass="panel-seccion">
         <Label text="Datos del Remitente" styleClass="titulo-seccion"/>
         <HBox spacing="16">
@@ -47,7 +46,7 @@
         </VBox>
     </VBox>
 
-    <!-- DATOS GENERALES DEL ENVÍO -->
+
     <VBox spacing="8" styleClass="panel-seccion">
         <Label text="Datos del Envío" styleClass="titulo-seccion"/>
         <GridPane hgap="10" vgap="8">
@@ -90,7 +89,7 @@
         </GridPane>
     </VBox>
 
-    <!-- DATOS PROPIOS POR TIPO (RF6) -->
+
     <HBox spacing="10">
         <VBox fx:id="boxSobre" spacing="6" styleClass="panel-seccion" HBox.hgrow="ALWAYS">
             <Label text="Sobre (SB)" styleClass="titulo-seccion"/>

@@ -95,7 +95,7 @@
     -fx-font-weight: bold;
 }
 
-/* RI2: Estilos distintos por estado en las filas de la tabla */
+
 .table-row-cell.fila-admitido {
     -fx-background-color: #EFF6FF;
 }

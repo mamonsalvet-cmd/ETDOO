@@ -8,18 +8,15 @@ import java.util.List;
 
 public abstract class Envio implements ICalculable {
 
-    /* Constantes de Zonas de Destino */
     public static final String ZONA_LOCAL = "Local";
     public static final String ZONA_REGIONAL = "Regional";
     public static final String ZONA_NACIONAL = "Nacional";
 
-    /* Constantes de Estados del Envío */
     public static final String ESTADO_ADMITIDO = "Admitido";
     public static final String ESTADO_EN_BODEGA = "En bodega";
     public static final String ESTADO_EN_RUTA = "En ruta";
     public static final String ESTADO_ENTREGADO = "Entregado";
 
-    /* Constante de descuento por cliente frecuente (RN4) */
     public static final double PORCENTAJE_DESCUENTO_FRECUENTE = 0.10;
 
     private String codigoSeguimiento;
@@ -68,7 +65,6 @@ public abstract class Envio implements ICalculable {
         return costoEntero;
     }
 
-    /* RN1: Devuelve únicamente el estado actual y el siguiente permitido en secuencia */
     public List<String> estadosPermitidosEdicion() {
         List<String> permitidos = new ArrayList<>();
         permitidos.add(this.estado);
@@ -155,7 +151,6 @@ public abstract class Envio implements ICalculable {
         this.descuentoFrecuente = descuentoFrecuente;
     }
 
-    /* Dos envíos son iguales si tienen el mismo código de seguimiento (C5) */
     @Override
     public boolean equals(Object o) {
         if (o instanceof Envio e) {
@@ -174,7 +169,6 @@ public abstract class Envio implements ICalculable {
         return "[" + getTipoNombre() + "] " + this.codigoSeguimiento + " -> " + this.nombreDestinatario;
     }
 
-    /* Persistencia: delega en el DAO (estilo exacto de la guía) */
     public static List<Envio> listar() throws SQLException {
         EnvioDAO dao = new EnvioDAO();
         return dao.read();
