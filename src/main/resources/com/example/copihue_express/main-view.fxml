@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.example.copihue_express.controller.EnvioController"
+      spacing="12" prefWidth="980" prefHeight="620" styleClass="fondo-principal">
+    <padding>
+        <Insets top="18" right="20" bottom="18" left="20"/>
+    </padding>
+
+    <!-- ENCABEZADO -->
+    <HBox alignment="CENTER_LEFT" spacing="12">
+        <VBox HBox.hgrow="ALWAYS">
+            <Label text="ENCOMIENDAS COPIHUE EXPRESS" styleClass="titulo-principal"/>
+            <Label text="Sucursal Concepción · Registro y seguimiento de envíos (10% dcto. desde 3 envíos)" styleClass="subtitulo"/>
+        </VBox>
+        <Button text="Nuevo Envío" onAction="#handleNuevo" styleClass="btn-primario"/>
+    </HBox>
+
+    <!-- RI4: INDICADORES PERMANENTES -->
+    <HBox spacing="12">
+        <VBox styleClass="tarjeta-indicador" HBox.hgrow="ALWAYS">
+            <Label text="ENVÍOS REGISTRADOS" styleClass="indicador-titulo"/>
+            <Label fx:id="lblTotalEnvios" text="0" styleClass="indicador-valor"/>
+        </VBox>
+        <VBox styleClass="tarjeta-indicador" HBox.hgrow="ALWAYS">
+            <Label text="SUMA COSTOS DE ENVÍO" styleClass="indicador-titulo"/>
+            <Label fx:id="lblSumaCostos" text="\$0" styleClass="indicador-valor"/>
+        </VBox>
+        <VBox styleClass="tarjeta-indicador" HBox.hgrow="ALWAYS">
+            <Label text="PESO NO ENTREGADOS (PAQUETES Y CARGAS)" styleClass="indicador-titulo"/>
+            <Label fx:id="lblPesoNoEntregados" text="0 kg" styleClass="indicador-valor"/>
+        </VBox>
+    </HBox>
+
+    <!-- RF3 + RI3: BÚSQUEDA Y FILTRO POR TIPO -->
+    <HBox spacing="10" alignment="CENTER_LEFT" styleClass="barra-filtros">
+        <Label text="Buscar:" styleClass="etiqueta-campo"/>
+        <TextField fx:id="txtBuscar" promptText="Código, RUT o nombre del remitente..." HBox.hgrow="ALWAYS"/>
+        <Label text="Tipo:" styleClass="etiqueta-campo"/>
+        <ComboBox fx:id="cmbFiltroTipo" prefWidth="140"/>
+        <Button text="Limpiar" onAction="#handleLimpiarFiltros" styleClass="btn-secundario"/>
+    </HBox>
+
+    <!-- RF2: TABLA DE ENVÍOS -->
+    <TableView fx:id="tableviewEnvios" VBox.vgrow="ALWAYS">
+        <columns>
+            <TableColumn fx:id="columnCodigo" text="CÓDIGO" prefWidth="115"/>
+            <TableColumn fx:id="columnTipo" text="TIPO" prefWidth="100"/>
+            <TableColumn fx:id="columnRemitente" text="REMITENTE" prefWidth="265"/>
+            <TableColumn fx:id="columnZona" text="ZONA" prefWidth="135"/>
+            <TableColumn fx:id="columnEstado" text="ESTADO" prefWidth="130"/>
+            <TableColumn fx:id="columnCosto" text="COSTO ENVÍO" prefWidth="140" style="-fx-alignment: CENTER-RIGHT;"/>
+        </columns>
+    </TableView>
+
+    <!-- BOTONES DE ACCIÓN Y LEYENDA DE ESTADOS (RI2) -->
+    <HBox spacing="10" alignment="CENTER_LEFT">
+        <Label text="Estados:" styleClass="etiqueta-campo"/>
+        <Label text="Admitido" styleClass="leyenda-admitido"/>
+        <Label text="En bodega" styleClass="leyenda-bodega"/>
+        <Label text="En ruta" styleClass="leyenda-ruta"/>
+        <Label text="Entregado" styleClass="leyenda-entregado"/>
+        <Region HBox.hgrow="ALWAYS"/>
+        <Button text="Editar" prefWidth="100" onAction="#handleEditar" styleClass="btn-secundario"/>
+        <Button text="Eliminar" prefWidth="100" onAction="#handleEliminar" styleClass="btn-peligro"/>
+    </HBox>
+</VBox>

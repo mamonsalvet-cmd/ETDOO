@@ -1,0 +1,124 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.example.copihue_express.controller.FormularioEnvioController"
+      spacing="12" prefWidth="640" styleClass="fondo-principal">
+    <padding>
+        <Insets top="18" right="20" bottom="18" left="20"/>
+    </padding>
+
+    <Label fx:id="lblTitulo" text="Registrar Nuevo Envío" styleClass="titulo-principal"/>
+    <Separator/>
+
+    <!-- REMITENTE (RF1) -->
+    <VBox spacing="8" styleClass="panel-seccion">
+        <Label text="Datos del Remitente" styleClass="titulo-seccion"/>
+        <HBox spacing="16">
+            <fx:define>
+                <ToggleGroup fx:id="grupoRemitente"/>
+            </fx:define>
+            <RadioButton fx:id="rbRemitenteExistente" text="Remitente registrado"
+                         toggleGroup="$grupoRemitente" selected="true"/>
+            <RadioButton fx:id="rbRemitenteNuevo" text="Nuevo remitente"
+                         toggleGroup="$grupoRemitente"/>
+        </HBox>
+
+        <ComboBox fx:id="cmbRemitente" promptText="Seleccione un remitente..." maxWidth="Infinity"/>
+
+        <VBox fx:id="boxNuevoRemitente" spacing="6">
+            <HBox spacing="10">
+                <VBox spacing="2" HBox.hgrow="ALWAYS">
+                    <Label text="RUT (sin puntos, con guion)" styleClass="etiqueta-campo"/>
+                    <TextField fx:id="txtRutRemitente" promptText="Ej: 12345678-5"/>
+                </VBox>
+                <VBox spacing="2" HBox.hgrow="ALWAYS">
+                    <Label text="Nombre completo" styleClass="etiqueta-campo"/>
+                    <TextField fx:id="txtNombreRemitente" promptText="Nombre y apellido"/>
+                </VBox>
+                <VBox spacing="2" HBox.hgrow="ALWAYS">
+                    <Label text="Teléfono (9 dígitos)" styleClass="etiqueta-campo"/>
+                    <TextField fx:id="txtTelefonoRemitente" promptText="Ej: 987654321"/>
+                </VBox>
+            </HBox>
+        </VBox>
+    </VBox>
+
+    <!-- DATOS GENERALES DEL ENVÍO -->
+    <VBox spacing="8" styleClass="panel-seccion">
+        <Label text="Datos del Envío" styleClass="titulo-seccion"/>
+        <GridPane hgap="10" vgap="8">
+            <columnConstraints>
+                <ColumnConstraints percentWidth="33"/>
+                <ColumnConstraints percentWidth="34"/>
+                <ColumnConstraints percentWidth="33"/>
+            </columnConstraints>
+
+            <VBox spacing="2" GridPane.columnIndex="0" GridPane.rowIndex="0">
+                <Label text="Tipo de envío" styleClass="etiqueta-campo"/>
+                <ComboBox fx:id="cmbTipo" maxWidth="Infinity"/>
+            </VBox>
+            <VBox spacing="2" GridPane.columnIndex="1" GridPane.rowIndex="0">
+                <Label text="Código seguimiento" styleClass="etiqueta-campo"/>
+                <TextField fx:id="txtCodigo" promptText="Ej: SB-000125"/>
+            </VBox>
+            <VBox spacing="2" GridPane.columnIndex="2" GridPane.rowIndex="0">
+                <Label text="Estado" styleClass="etiqueta-campo"/>
+                <ComboBox fx:id="cmbEstado" maxWidth="Infinity"/>
+            </VBox>
+
+            <VBox spacing="2" GridPane.columnIndex="0" GridPane.rowIndex="1" GridPane.columnSpan="3">
+                <Label text="Descripción del contenido (máx. 60 caracteres)" styleClass="etiqueta-campo"/>
+                <TextField fx:id="txtDescripcion" promptText="Ej: Documentos notariales"/>
+            </VBox>
+
+            <VBox spacing="2" GridPane.columnIndex="0" GridPane.rowIndex="2">
+                <Label text="Destinatario" styleClass="etiqueta-campo"/>
+                <TextField fx:id="txtDestinatario" promptText="Nombre destinatario"/>
+            </VBox>
+            <VBox spacing="2" GridPane.columnIndex="1" GridPane.rowIndex="2">
+                <Label text="Ciudad destino" styleClass="etiqueta-campo"/>
+                <TextField fx:id="txtCiudad" promptText="Ej: Concepción"/>
+            </VBox>
+            <VBox spacing="2" GridPane.columnIndex="2" GridPane.rowIndex="2">
+                <Label text="Zona destino" styleClass="etiqueta-campo"/>
+                <ComboBox fx:id="cmbZona" promptText="Seleccione..." maxWidth="Infinity"/>
+            </VBox>
+        </GridPane>
+    </VBox>
+
+    <!-- DATOS PROPIOS POR TIPO (RF6) -->
+    <HBox spacing="10">
+        <VBox fx:id="boxSobre" spacing="6" styleClass="panel-seccion" HBox.hgrow="ALWAYS">
+            <Label text="Sobre (SB)" styleClass="titulo-seccion"/>
+            <Label text="Hojas (1 - 100)" styleClass="etiqueta-campo"/>
+            <TextField fx:id="txtHojas" promptText="Ej: 20"/>
+            <Label text="Servicio" styleClass="etiqueta-campo"/>
+            <ComboBox fx:id="cmbServicio" maxWidth="Infinity"/>
+        </VBox>
+
+        <VBox fx:id="boxPaquete" spacing="6" styleClass="panel-seccion" HBox.hgrow="ALWAYS">
+            <Label text="Paquete (PQ)" styleClass="titulo-seccion"/>
+            <Label text="Peso kg (1 - 30)" styleClass="etiqueta-campo"/>
+            <TextField fx:id="txtPesoPaquete" promptText="Ej: 5"/>
+            <Label text="Tamaño" styleClass="etiqueta-campo"/>
+            <ComboBox fx:id="cmbTamano" maxWidth="Infinity"/>
+        </VBox>
+
+        <VBox fx:id="boxCarga" spacing="6" styleClass="panel-seccion" HBox.hgrow="ALWAYS">
+            <Label text="Carga (CG)" styleClass="titulo-seccion"/>
+            <Label text="Peso kg (31 - 1000)" styleClass="etiqueta-campo"/>
+            <TextField fx:id="txtPesoCarga" promptText="Ej: 120"/>
+            <Label text="Bultos (1 - 10)" styleClass="etiqueta-campo"/>
+            <TextField fx:id="txtBultos" promptText="Ej: 2"/>
+        </VBox>
+    </HBox>
+
+    <HBox spacing="10" alignment="CENTER_RIGHT">
+        <Button text="Cancelar" prefWidth="100" onAction="#handleCancelar" styleClass="btn-secundario"/>
+        <Button fx:id="btnGuardar" text="Registrar" prefWidth="110" onAction="#handleGuardar" styleClass="btn-primario"/>
+    </HBox>
+</VBox>
