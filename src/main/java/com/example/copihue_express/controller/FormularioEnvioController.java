@@ -148,7 +148,8 @@ public class FormularioEnvioController {
     @FXML
     void handleGuardar(ActionEvent event) {
         try {
-            Remitente remitente = obtenerORegistrarRemitente();
+            boolean esRemitenteNuevo = this.editable == null && this.rbRemitenteNuevo.isSelected();
+            Remitente remitente = construirOObtenerRemitente();
             Envio envio = construirEnvio(remitente);
 
             if (this.editable == null) {
@@ -167,19 +168,21 @@ public class FormularioEnvioController {
                     return;
                 }
 
-
                 validarCapacidadBodega(envio.getTipoNombre());
 
+                // Todo validado: recién ahora guardamos en la base de datos
+                if (esRemitenteNuevo) {
+                    remitente.crear();
+                }
                 envio.crear();
                 this.coleccion.add(envio);
                 mostrarAlerta(Alert.AlertType.INFORMATION, "Copihue Express",
                         "Envío registrado exitosamente.");
             } else {
-
                 envio.setEstado(this.cmbEstado.getValue());
-                envio.actualizar();         // 1° base de datos
+                envio.actualizar();
                 int indice = this.coleccion.indexOf(envio);
-                this.coleccion.set(indice, envio); // 2° lista en pantalla
+                this.coleccion.set(indice, envio);
                 mostrarAlerta(Alert.AlertType.INFORMATION, "Copihue Express",
                         "Envío actualizado exitosamente.");
             }
@@ -200,7 +203,7 @@ public class FormularioEnvioController {
         }
     }
 
-    private Remitente obtenerORegistrarRemitente() throws SQLException {
+    private Remitente construirOObtenerRemitente() {
         if (this.editable != null) {
             return this.editable.getRemitente();
         }
@@ -219,7 +222,6 @@ public class FormularioEnvioController {
             if (this.cmbRemitente.getItems().contains(nuevo)) {
                 throw new IllegalArgumentException("Ya existe un remitente registrado con el RUT " + nuevo.getRut());
             }
-            nuevo.crear();
             return nuevo;
         }
     }
