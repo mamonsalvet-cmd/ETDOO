@@ -1,5 +1,5 @@
-package com.example.copihue_express.modelo;
-
+package com.example.copihue_express.model;
+import com.example.copihue_express.dao.RemitenteDAO;
 import java.sql.SQLException;
 import java.util.List;
 

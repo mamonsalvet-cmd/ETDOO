@@ -1,4 +1,4 @@
-package com.example.copihue_express.modelo;
+package com.example.copihue_express.model;
 
 import com.example.copihue_express.dao.EnvioDAO;
 

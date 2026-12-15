@@ -1,6 +1,7 @@
 package com.example.copihue_express.controller;
 
 import com.example.copihue_express.EnvioApplication;
+import com.example.copihue_express.model.*;
 import javafx.beans.property.SimpleStringProperty;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;

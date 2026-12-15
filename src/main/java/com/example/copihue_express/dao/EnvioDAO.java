@@ -1,6 +1,7 @@
 package com.example.copihue_express.dao;
 
 import com.example.copihue_express.config.Conexion;
+import com.example.copihue_express.model.*;
 
 import java.sql.*;
 import java.util.ArrayList;
